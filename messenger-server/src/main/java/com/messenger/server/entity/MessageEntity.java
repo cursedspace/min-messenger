@@ -26,6 +26,21 @@ public class MessageEntity {
     @Column(name = "sent_at", nullable = false)
     private OffsetDateTime sentAt = OffsetDateTime.now();
 
+    @Column(name = "reply_to_id")
+    private Long replyToId;
+
+    @Column(name = "reply_to_author", length = 20)
+    private String replyToAuthor;
+
+    @Column(name = "reply_to_text", length = 1000)
+    private String replyToText;
+
+    @Column(nullable = false)
+    private boolean edited = false;
+
+    @Column(name = "is_read", nullable = false)
+    private boolean read = false;
+
     public Long getId() { return id; }
     public Long getChatId() { return chatId; }
     public void setChatId(Long chatId) { this.chatId = chatId; }
@@ -36,4 +51,14 @@ public class MessageEntity {
     public String getText() { return text; }
     public void setText(String text) { this.text = text; }
     public OffsetDateTime getSentAt() { return sentAt; }
+    public Long getReplyToId() { return replyToId; }
+    public void setReplyToId(Long replyToId) { this.replyToId = replyToId; }
+    public String getReplyToAuthor() { return replyToAuthor; }
+    public void setReplyToAuthor(String replyToAuthor) { this.replyToAuthor = replyToAuthor; }
+    public String getReplyToText() { return replyToText; }
+    public void setReplyToText(String replyToText) { this.replyToText = replyToText; }
+    public boolean isEdited() { return edited; }
+    public void setEdited(boolean edited) { this.edited = edited; }
+    public boolean isRead() { return read; }
+    public void setRead(boolean read) { this.read = read; }
 }

@@ -1,0 +1,8 @@
+com\messenger\core\AppInfo.class
+com\messenger\core\collections\PriorityChatQueue.class
+com\messenger\core\collections\PriorityChatQueue$Entry.class
+module-info.class
+com\messenger\core\collections\MessageHistoryList.class
+com\messenger\core\collections\OnlineUsersSet.class
+com\messenger\core\collections\PendingMessagesQueue.class
+com\messenger\core\collections\UsersByLoginMap.class

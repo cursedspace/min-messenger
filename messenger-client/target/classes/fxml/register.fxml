@@ -8,7 +8,7 @@
 <?import javafx.scene.layout.VBox?>
 
 <VBox xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1"
-      fx:controller="com.example.messenger.client.RegisterController"
+      fx:controller="com.messenger.client.RegisterController"
       alignment="TOP_CENTER" spacing="6" styleClass="neon-frame" stylesheets="@../css/min.css">
     <Label text="Логин:" styleClass="caption"/>
     <TextField fx:id="loginField" styleClass="field" maxWidth="520"/>

@@ -1,1 +1,2 @@
-com\example\messenger\core\AppInfoTest.class
+com\messenger\core\AppInfoTest.class
+com\messenger\core\CollectionsTest.class

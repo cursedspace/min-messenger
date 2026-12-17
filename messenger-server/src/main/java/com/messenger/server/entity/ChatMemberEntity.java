@@ -7,6 +7,7 @@ import jakarta.persistence.IdClass;
 import jakarta.persistence.Table;
 
 import java.io.Serializable;
+import java.time.OffsetDateTime;
 import java.util.Objects;
 
 @Entity
@@ -22,6 +23,15 @@ public class ChatMemberEntity {
     @Column(name = "user_id", nullable = false)
     private Long userId;
 
+    @Column(nullable = false)
+    private boolean hidden = false;
+
+    @Column(nullable = false)
+    private boolean pinned = false;
+
+    @Column(name = "pinned_at")
+    private OffsetDateTime pinnedAt;
+
     public ChatMemberEntity() {
     }
 
@@ -34,6 +44,12 @@ public class ChatMemberEntity {
     public void setChatId(Long chatId) { this.chatId = chatId; }
     public Long getUserId() { return userId; }
     public void setUserId(Long userId) { this.userId = userId; }
+    public boolean isHidden() { return hidden; }
+    public void setHidden(boolean hidden) { this.hidden = hidden; }
+    public boolean isPinned() { return pinned; }
+    public void setPinned(boolean pinned) { this.pinned = pinned; }
+    public OffsetDateTime getPinnedAt() { return pinnedAt; }
+    public void setPinnedAt(OffsetDateTime pinnedAt) { this.pinnedAt = pinnedAt; }
 
     public static class Key implements Serializable {
         private Long chatId;

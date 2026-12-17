@@ -30,11 +30,14 @@ public class MessengerClientApplication extends Application {
     public static void showChat(Long userId, String login, String displayName) throws Exception {
         FXMLLoader loader = new FXMLLoader(MessengerClientApplication.class.getResource("/fxml/chat.fxml"));
         Parent root = loader.load();
+        UiAnimations.install(root);
         ChatController controller = loader.getController();
         controller.setCurrentUser(userId, login, displayName);
 
         stage.setTitle("MIN — Чаты (" + login + ")");
         stage.setScene(new Scene(root, 900, 600));
+        stage.setMinWidth(650);
+        stage.setMinHeight(500);
         stage.setResizable(true);
         stage.centerOnScreen();
         stage.show();
@@ -43,6 +46,7 @@ public class MessengerClientApplication extends Application {
     private static void show(String fxml, String title, double width, double height, boolean resizable) throws Exception {
         FXMLLoader loader = new FXMLLoader(MessengerClientApplication.class.getResource(fxml));
         Parent root = loader.load();
+        UiAnimations.install(root);
         stage.setTitle(title);
         stage.setScene(new Scene(root, width, height));
         stage.setResizable(resizable);

@@ -18,7 +18,14 @@ public class ProfileController {
         this.profileService = profileService;
     }
 
-    public record UpdateProfileRequest(Long userId, String name, String description) {}
+    public record UpdateProfileRequest(
+            Long userId,
+            String name,
+            String phone,
+            String description,
+            String avatarPath,
+            Boolean hideActivity
+    ) {}
 
     @GetMapping
     public ProfileService.ProfileView getProfile(@RequestParam("userId") Long userId) {
@@ -30,7 +37,10 @@ public class ProfileController {
         return profileService.updateProfile(
                 req == null ? null : req.userId(),
                 req == null ? null : req.name(),
-                req == null ? null : req.description()
+                req == null ? null : req.phone(),
+                req == null ? null : req.description(),
+                req == null ? null : req.avatarPath(),
+                req != null && Boolean.TRUE.equals(req.hideActivity())
         );
     }
 }

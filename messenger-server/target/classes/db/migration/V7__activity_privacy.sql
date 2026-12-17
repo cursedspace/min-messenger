@@ -1,0 +1,2 @@
+ALTER TABLE profiles
+    ADD COLUMN hide_activity BOOLEAN NOT NULL DEFAULT FALSE;

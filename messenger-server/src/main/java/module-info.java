@@ -9,6 +9,8 @@ module messenger.server {
     requires spring.data.commons;
     requires spring.data.jpa;
     requires spring.tx;
+    requires spring.websocket;
+    requires com.fasterxml.jackson.databind;
     requires jakarta.persistence;
 
     opens com.messenger.server to spring.core, spring.beans, spring.context, spring.boot;

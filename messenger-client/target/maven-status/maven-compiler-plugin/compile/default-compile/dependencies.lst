@@ -2,7 +2,7 @@ classpath:C:\Users\bigb2\.m2\repository\org\openjfx\javafx-controls\25.0.5\javaf
 classpath:C:\Users\bigb2\.m2\repository\org\openjfx\javafx-graphics\25.0.5\javafx-graphics-25.0.5.jar	306:1792507014000
 classpath:C:\Users\bigb2\.m2\repository\org\openjfx\javafx-base\25.0.5\javafx-base-25.0.5.jar	302:1792507013000
 classpath:C:\Users\bigb2\.m2\repository\org\openjfx\javafx-fxml\25.0.5\javafx-fxml-25.0.5.jar	302:1792507014000
-modulepath:C:\Users\bigb2\.m2\repository\com\example\messenger-core\1.0.0\messenger-core-1.0.0.jar	3036:1797503035717
+modulepath:C:\Users\bigb2\.m2\repository\com\messenger-core\1.0.0\messenger-core-1.0.0.jar	2799:1797515171841
 modulepath:C:\Users\bigb2\.m2\repository\org\openjfx\javafx-controls\25.0.5\javafx-controls-25.0.5-win.jar	2602958:1792507014000
 modulepath:C:\Users\bigb2\.m2\repository\org\openjfx\javafx-graphics\25.0.5\javafx-graphics-25.0.5-win.jar	6099182:1792507014000
 modulepath:C:\Users\bigb2\.m2\repository\org\openjfx\javafx-base\25.0.5\javafx-base-25.0.5-win.jar	749085:1792507014000

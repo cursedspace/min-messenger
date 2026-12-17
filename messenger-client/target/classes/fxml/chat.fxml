@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<StackPane xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1"
+           fx:id="rootStack" fx:controller="com.messenger.client.ChatController"
+           styleClass="chat-root" stylesheets="@../css/min.css">
+    <BorderPane styleClass="chat-shell">
+        <left>
+            <VBox prefWidth="240" spacing="10" styleClass="sidebar">
+                <HBox fx:id="sidebarProfileBox" alignment="CENTER_LEFT" spacing="10"
+                      styleClass="sidebar-profile" onMouseClicked="#onProfile">
+                    <StackPane fx:id="sidebarAvatar" styleClass="sidebar-avatar"/>
+                    <Label fx:id="currentUserLabel" text="" styleClass="greeting" wrapText="true" HBox.hgrow="ALWAYS"/>
+                </HBox>
+                <Button text="Добавить чат" onAction="#onNewChat" styleClass="button-neon" maxWidth="Infinity"/>
+                <ListView fx:id="chatListView" VBox.vgrow="ALWAYS" styleClass="chat-list"/>
+                <Button text="Выйти" onAction="#onLogout" styleClass="button-neon" maxWidth="Infinity"/>
+            </VBox>
+        </left>
+
+        <center>
+            <VBox>
+                <HBox alignment="CENTER_LEFT" spacing="10" styleClass="chat-header" onMouseClicked="#onChatHeaderClick">
+                    <StackPane fx:id="chatHeaderAvatar" styleClass="chat-header-avatar"/>
+                    <VBox spacing="0" alignment="CENTER_LEFT">
+                        <Label fx:id="activeChatTitle" text="Выберите чат" styleClass="caption"/>
+                        <Label fx:id="activeChatActivity" text="" styleClass="chat-activity"/>
+                    </VBox>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Label fx:id="statusLabel" styleClass="hint"/>
+                </HBox>
+
+                <StackPane VBox.vgrow="ALWAYS">
+                    <ScrollPane fx:id="messagesScroll" fitToWidth="true" styleClass="messages-scroll">
+                        <VBox fx:id="messagesBox" spacing="8">
+                            <padding>
+                                <Insets top="12" right="14" bottom="12" left="14"/>
+                            </padding>
+                        </VBox>
+                    </ScrollPane>
+                    <Label fx:id="stickyDateLabel" visible="false" mouseTransparent="true" styleClass="sticky-date"/>
+                    <Label fx:id="typingStatusLabel" visible="false" managed="false" mouseTransparent="true"
+                           styleClass="typing-status"/>
+                </StackPane>
+
+                <VBox styleClass="chat-input-area">
+                    <HBox fx:id="replyBar" visible="false" managed="false" spacing="10"
+                          alignment="CENTER_LEFT" styleClass="reply-bar" onMouseClicked="#onReplyBarClick">
+                        <VBox spacing="2" HBox.hgrow="ALWAYS" maxWidth="Infinity">
+                            <Label fx:id="replyBarCaption" styleClass="reply-bar-caption"/>
+                            <Label fx:id="replyBarText" styleClass="reply-bar-text" maxWidth="Infinity"/>
+                        </VBox>
+                        <Button fx:id="replyBarClose" text="✕" onAction="#onCancelReference" styleClass="button-close"/>
+                    </HBox>
+                    <HBox alignment="CENTER_LEFT" spacing="10" styleClass="chat-input-bar">
+                        <StackPane fx:id="inputFieldContainer" HBox.hgrow="ALWAYS">
+                            <TextArea fx:id="messageField" promptText="Введите сообщение..."
+                                      wrapText="true" prefRowCount="1" styleClass="field"/>
+                        </StackPane>
+                        <Button fx:id="sendButton" onAction="#onSend" styleClass="button-neon button-send-icon"/>
+                    </HBox>
+                </VBox>
+            </VBox>
+        </center>
+    </BorderPane>
+</StackPane>

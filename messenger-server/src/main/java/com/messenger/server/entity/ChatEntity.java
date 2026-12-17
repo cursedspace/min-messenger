@@ -26,6 +26,9 @@ public class ChatEntity {
     @Column(name = "avatar_path", length = 300)
     private String avatarPath;
 
+    @Column(name = "last_message_at")
+    private OffsetDateTime lastMessageAt;
+
     public Long getId() { return id; }
     public String getTitle() { return title; }
     public void setTitle(String title) { this.title = title; }
@@ -36,4 +39,6 @@ public class ChatEntity {
     public void setLastMessage(String lastMessage) { this.lastMessage = lastMessage; }
     public String getAvatarPath() { return avatarPath; }
     public void setAvatarPath(String avatarPath) { this.avatarPath = avatarPath; }
+    public OffsetDateTime getLastMessageAt() { return lastMessageAt; }
+    public void setLastMessageAt(OffsetDateTime lastMessageAt) { this.lastMessageAt = lastMessageAt; }
 }

@@ -1,2 +1,7 @@
 D:\!Libs\Desktop\GitHub Projects\min-messenger\messenger-core\src\main\java\com\messenger\core\AppInfo.java
+D:\!Libs\Desktop\GitHub Projects\min-messenger\messenger-core\src\main\java\com\messenger\core\collections\MessageHistoryList.java
+D:\!Libs\Desktop\GitHub Projects\min-messenger\messenger-core\src\main\java\com\messenger\core\collections\OnlineUsersSet.java
+D:\!Libs\Desktop\GitHub Projects\min-messenger\messenger-core\src\main\java\com\messenger\core\collections\PendingMessagesQueue.java
+D:\!Libs\Desktop\GitHub Projects\min-messenger\messenger-core\src\main\java\com\messenger\core\collections\PriorityChatQueue.java
+D:\!Libs\Desktop\GitHub Projects\min-messenger\messenger-core\src\main\java\com\messenger\core\collections\UsersByLoginMap.java
 D:\!Libs\Desktop\GitHub Projects\min-messenger\messenger-core\src\main\java\module-info.java

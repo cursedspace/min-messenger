@@ -37,6 +37,9 @@ public class ProfileEntity {
     @Column(name = "is_online", nullable = false)
     private boolean online = false;
 
+    @Column(name = "hide_activity", nullable = false)
+    private boolean hideActivity = false;
+
     public Long getUserId() { return userId; }
     public void setUserId(Long userId) { this.userId = userId; }
     public String getName() { return name; }
@@ -53,4 +56,6 @@ public class ProfileEntity {
     public void setLastActive(OffsetDateTime lastActive) { this.lastActive = lastActive; }
     public boolean isOnline() { return online; }
     public void setOnline(boolean online) { this.online = online; }
+    public boolean isHideActivity() { return hideActivity; }
+    public void setHideActivity(boolean hideActivity) { this.hideActivity = hideActivity; }
 }

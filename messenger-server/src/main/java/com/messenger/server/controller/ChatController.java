@@ -6,7 +6,7 @@ import com.messenger.server.exception.MessageTooLongException;
 import com.messenger.server.repository.ChatRepository;
 import com.messenger.server.repository.MessageRepository;
 import com.messenger.server.service.ChatService;
-import com.messenger.server.service.ReportService;
+import com.messenger.server.service.MessageService;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
@@ -15,12 +15,14 @@ import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.server.ResponseStatusException;
 
+import java.nio.charset.StandardCharsets;
 import java.time.OffsetDateTime;
 import java.util.List;
 
@@ -31,27 +33,31 @@ public class ChatController {
     private final ChatRepository chatRepository;
     private final MessageRepository messageRepository;
     private final ChatService chatService;
-    private final ReportService reportService;
+    private final MessageService messageService;
 
     public ChatController(
             ChatRepository chatRepository,
             MessageRepository messageRepository,
             ChatService chatService,
-            ReportService reportService
+            MessageService messageService
     ) {
         this.chatRepository = chatRepository;
         this.messageRepository = messageRepository;
         this.chatService = chatService;
-        this.reportService = reportService;
+        this.messageService = messageService;
     }
 
     public record CreateChatRequest(String title, boolean groupChat) {}
 
     public record OpenChatRequest(Long userId, String login) {}
 
-    public record SendMessageRequest(Long senderId, String senderName, String text) {}
+    public record SendMessageRequest(Long senderId, String senderName, String text, Long replyToId) {}
 
-    public record ChatResponse(Long id, String title, boolean groupChat, String lastMessage) {}
+    public record ChatResponse(Long id, String title, boolean groupChat, String lastMessage, long unreadCount, String avatarPath, boolean pinned, boolean typing) {}
+
+    public record PinChatRequest(Long userId, boolean pinned) {}
+
+    public record TypingRequest(Long userId, boolean typing) {}
 
     public record MessageResponse(
             Long id,
@@ -59,14 +65,19 @@ public class ChatController {
             Long senderId,
             String senderName,
             String text,
-            OffsetDateTime sentAt
+            OffsetDateTime sentAt,
+            Long replyToId,
+            String replyToAuthor,
+            String replyToText,
+            boolean edited,
+            boolean read
     ) {}
 
     @GetMapping
     public List<ChatResponse> getChats(@RequestParam(value = "userId", required = false) Long userId) {
         if (userId != null) {
             return chatService.getChatsForUser(userId).stream()
-                    .map(v -> new ChatResponse(v.id(), v.title(), v.groupChat(), v.lastMessage()))
+                    .map(v -> new ChatResponse(v.id(), v.title(), v.groupChat(), v.lastMessage(), v.unreadCount(), v.avatarPath(), v.pinned(), v.typing()))
                     .toList();
         }
         return chatRepository.findAllByOrderByIdAsc().stream()
@@ -74,7 +85,11 @@ public class ChatController {
                         c.getId(),
                         c.getTitle(),
                         c.isGroupChat(),
-                        c.getLastMessage()
+                        c.getLastMessage(),
+                        0L,
+                        "",
+                        false,
+                        false
                 ))
                 .toList();
     }
@@ -97,7 +112,11 @@ public class ChatController {
                         saved.getId(),
                         saved.getTitle(),
                         saved.isGroupChat(),
-                        saved.getLastMessage()
+                        saved.getLastMessage(),
+                        0L,
+                        "",
+                        false,
+                        false
                 ));
     }
 
@@ -107,7 +126,55 @@ public class ChatController {
                 req == null ? null : req.userId(),
                 req == null ? null : req.login()
         );
-        return new ChatResponse(view.id(), view.title(), view.groupChat(), view.lastMessage());
+        return new ChatResponse(view.id(), view.title(), view.groupChat(), view.lastMessage(), view.unreadCount(), view.avatarPath(), view.pinned(), view.typing());
+    }
+
+    @PostMapping("/{chatId}/typing")
+    public ResponseEntity<Void> setTyping(
+            @PathVariable("chatId") Long chatId,
+            @RequestBody TypingRequest req
+    ) {
+        chatService.recordTyping(chatId, req == null ? null : req.userId(), req != null && req.typing());
+        return ResponseEntity.noContent().build();
+    }
+
+    @PutMapping("/{chatId}/pin")
+    public ResponseEntity<Void> pinChat(
+            @PathVariable("chatId") Long chatId,
+            @RequestBody PinChatRequest req
+    ) {
+        chatService.pinChat(
+                chatId,
+                req == null ? null : req.userId(),
+                req != null && req.pinned()
+        );
+        return ResponseEntity.noContent().build();
+    }
+
+    @PostMapping("/{chatId}/hide")
+    public ResponseEntity<Void> hideChat(
+            @PathVariable("chatId") Long chatId,
+            @RequestParam("userId") Long userId
+    ) {
+        chatService.hideChat(chatId, userId);
+        return ResponseEntity.noContent().build();
+    }
+
+    @PostMapping("/{chatId}/read")
+    public ResponseEntity<Void> markChatRead(
+            @PathVariable("chatId") Long chatId,
+            @RequestParam("userId") Long userId
+    ) {
+        chatService.markChatRead(chatId, userId);
+        return ResponseEntity.noContent().build();
+    }
+
+    @GetMapping("/{chatId}/partner")
+    public ChatService.PartnerView getPartnerInfo(
+            @PathVariable("chatId") Long chatId,
+            @RequestParam("userId") Long userId
+    ) {
+        return chatService.getPartnerInfo(chatId, userId);
     }
 
     @DeleteMapping("/{chatId}")
@@ -122,15 +189,8 @@ public class ChatController {
     @GetMapping("/{chatId}/messages")
     public List<MessageResponse> getMessages(@PathVariable("chatId") Long chatId) {
         ensureChatExists(chatId);
-        return messageRepository.findByChatIdOrderBySentAtAsc(chatId).stream()
-                .map(m -> new MessageResponse(
-                        m.getId(),
-                        m.getChatId(),
-                        m.getSenderId(),
-                        m.getSenderName(),
-                        m.getText(),
-                        m.getSentAt()
-                ))
+        return messageRepository.findByChatIdOrderBySentAtAscIdAsc(chatId).stream()
+                .map(ChatController::toResponse)
                 .toList();
     }
 
@@ -139,60 +199,47 @@ public class ChatController {
             @PathVariable("chatId") Long chatId,
             @RequestBody SendMessageRequest req
     ) {
-        ChatEntity chat = ensureChatExists(chatId);
-        if (req == null || req.text() == null || req.text().isBlank()) {
-            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Сообщение не может быть пустым");
-        }
-
-        Long senderId = (req.senderId() == null) ? 1L : req.senderId();
-        String senderName = (req.senderName() == null || req.senderName().isBlank())
-                ? "demo"
-                : req.senderName().trim();
-        String text = req.text().trim();
-        if (text.length() > 1000) {
-            throw new MessageTooLongException("Сообщение не должно быть длиннее 1000 символов");
-        }
-
-        MessageEntity msg = new MessageEntity();
-        msg.setChatId(chatId);
-        msg.setSenderId(senderId);
-        msg.setSenderName(senderName);
-        msg.setText(text);
-
-        MessageEntity saved = messageRepository.save(msg);
-
-        chat.setLastMessage(preview(text));
-        chatRepository.save(chat);
-
+        MessageEntity saved = messageService.sendMessage(
+                chatId,
+                req == null ? null : req.senderId(),
+                req == null ? null : req.senderName(),
+                req == null ? null : req.text(),
+                req == null ? null : req.replyToId()
+        );
         return ResponseEntity.status(HttpStatus.CREATED)
-                .body(new MessageResponse(
-                        saved.getId(),
-                        saved.getChatId(),
-                        saved.getSenderId(),
-                        saved.getSenderName(),
-                        saved.getText(),
-                        saved.getSentAt()
-                ));
+                .body(toResponse(saved));
     }
 
     @GetMapping("/{chatId}/report")
-    public List<ReportService.SenderCount> getReport(@PathVariable("chatId") Long chatId) {
+    public List<MessageService.SenderStat> getReport(@PathVariable("chatId") Long chatId) {
         ensureChatExists(chatId);
-        return reportService.countBySender(chatId);
+        return messageService.buildReport(chatId);
     }
 
     @GetMapping("/{chatId}/report.csv")
-    public ResponseEntity<String> exportReportCsv(@PathVariable("chatId") Long chatId) {
+    public ResponseEntity<byte[]> downloadReport(@PathVariable("chatId") Long chatId) {
         ensureChatExists(chatId);
-        String csv = reportService.buildCsv(chatId);
+        byte[] body = ("\uFEFF" + messageService.exportReportCsv(chatId)).getBytes(StandardCharsets.UTF_8);
         return ResponseEntity.ok()
-                .header(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=\"chat-" + chatId + "-report.csv\"")
-                .contentType(new MediaType("text", "csv", java.nio.charset.StandardCharsets.UTF_8))
-                .body(csv);
+                .header(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=\"report-chat-" + chatId + ".csv\"")
+                .contentType(new MediaType("text", "csv", StandardCharsets.UTF_8))
+                .body(body);
     }
 
-    private static String preview(String text) {
-        return text.length() <= 20 ? text : text.substring(0, 17) + "...";
+    private static MessageResponse toResponse(MessageEntity m) {
+        return new MessageResponse(
+                m.getId(),
+                m.getChatId(),
+                m.getSenderId(),
+                m.getSenderName(),
+                m.getText(),
+                m.getSentAt(),
+                m.getReplyToId(),
+                m.getReplyToAuthor(),
+                m.getReplyToText(),
+                m.isEdited(),
+                m.isRead()
+        );
     }
 
     private ChatEntity ensureChatExists(Long chatId) {
