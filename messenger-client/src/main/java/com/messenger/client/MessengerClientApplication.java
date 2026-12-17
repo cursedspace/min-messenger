@@ -1,4 +1,4 @@
-package com.example.messenger.client;
+package com.messenger.client;
 
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
@@ -20,19 +20,32 @@ public class MessengerClientApplication extends Application {
     }
 
     public static void showLogin() throws Exception {
-        show("/fxml/login.fxml", "Логин", 280, 350);
+        show("/fxml/login.fxml", "Логин", 280, 350, false);
     }
 
     public static void showRegister() throws Exception {
-        show("/fxml/register.fxml", "Регистрация", 600, 450);
+        show("/fxml/register.fxml", "Регистрация", 600, 450, false);
     }
 
-    private static void show(String fxml, String title, double width, double height) throws Exception {
+    public static void showChat(Long userId, String login, String displayName) throws Exception {
+        FXMLLoader loader = new FXMLLoader(MessengerClientApplication.class.getResource("/fxml/chat.fxml"));
+        Parent root = loader.load();
+        ChatController controller = loader.getController();
+        controller.setCurrentUser(userId, login, displayName);
+
+        stage.setTitle("MIN — Чаты (" + login + ")");
+        stage.setScene(new Scene(root, 900, 600));
+        stage.setResizable(true);
+        stage.centerOnScreen();
+        stage.show();
+    }
+
+    private static void show(String fxml, String title, double width, double height, boolean resizable) throws Exception {
         FXMLLoader loader = new FXMLLoader(MessengerClientApplication.class.getResource(fxml));
         Parent root = loader.load();
         stage.setTitle(title);
         stage.setScene(new Scene(root, width, height));
-        stage.setResizable(false);
+        stage.setResizable(resizable);
         stage.centerOnScreen();
         stage.show();
     }

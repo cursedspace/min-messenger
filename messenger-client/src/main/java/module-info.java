@@ -1,8 +1,9 @@
 module messenger.client {
     requires javafx.controls;
     requires javafx.fxml;
+    requires java.net.http;
     requires messenger.core;
 
-    opens com.example.messenger.client to javafx.fxml;
-    exports com.example.messenger.client;
+    opens com.messenger.client to javafx.fxml;
+    exports com.messenger.client;
 }

@@ -1,3 +1,4 @@
 module messenger.core {
-    exports com.example.messenger.core;
+    exports com.messenger.core;
+    exports com.messenger.core.collections;
 }

@@ -1,4 +1,4 @@
-package com.example.messenger.core;
+package com.messenger.core;
 
 public final class AppInfo {
     public static final String NAME = "MIN";

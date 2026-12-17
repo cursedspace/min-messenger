@@ -8,7 +8,7 @@
 <?import javafx.scene.layout.VBox?>
 
 <VBox xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1"
-      fx:controller="com.example.messenger.client.LoginController"
+      fx:controller="com.messenger.client.LoginController"
       styleClass="neon-frame" spacing="6" stylesheets="@../css/min.css">
     <padding>
         <Insets top="36" right="18" bottom="24" left="18"/>

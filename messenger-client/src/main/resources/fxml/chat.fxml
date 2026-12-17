@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<StackPane xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1"
+           fx:id="rootStack" fx:controller="com.messenger.client.ChatController"
+           styleClass="chat-root" stylesheets="@../css/min.css">
+    <BorderPane styleClass="chat-shell">
+        <left>
+            <VBox prefWidth="240" spacing="10" styleClass="sidebar">
+                <Label fx:id="currentUserLabel" text="Здравствуйте" styleClass="greeting" wrapText="true"/>
+                <Button text="Добавить чат" onAction="#onNewChat" styleClass="button-neon" maxWidth="Infinity"/>
+                <Button text="Профиль" onAction="#onProfile" styleClass="button-neon" maxWidth="Infinity"/>
+                <ListView fx:id="chatListView" VBox.vgrow="ALWAYS" styleClass="chat-list"/>
+                <Button text="Выйти" onAction="#onLogout" styleClass="button-neon" maxWidth="Infinity"/>
+            </VBox>
+        </left>
+
+        <center>
+            <VBox>
+                <HBox alignment="CENTER_LEFT" spacing="10" styleClass="chat-header">
+                    <Label fx:id="activeChatTitle" text="Выберите чат" styleClass="caption"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Label fx:id="statusLabel" styleClass="hint"/>
+                    <Button text="Экспорт" onAction="#onExport" styleClass="button-neon"/>
+                </HBox>
+
+                <ScrollPane fx:id="messagesScroll" fitToWidth="true" VBox.vgrow="ALWAYS" styleClass="messages-scroll">
+                    <VBox fx:id="messagesBox" spacing="8">
+                        <padding>
+                            <Insets top="12" right="14" bottom="12" left="14"/>
+                        </padding>
+                    </VBox>
+                </ScrollPane>
+
+                <HBox alignment="CENTER_LEFT" spacing="10" styleClass="chat-input-bar">
+                    <TextField fx:id="messageField" promptText="Введите сообщение..."
+                               onAction="#onSend" HBox.hgrow="ALWAYS" styleClass="field"/>
+                    <Button text="➤" onAction="#onSend" styleClass="button-send"/>
+                </HBox>
+            </VBox>
+        </center>
+    </BorderPane>
+</StackPane>

@@ -1,4 +1,4 @@
-package com.example.messenger.core;
+package com.messenger.core;
 
 import org.junit.jupiter.api.Test;
 
