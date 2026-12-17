@@ -1,0 +1,4 @@
+--patch-module
+messenger.core=_
+--add-reads
+messenger.core=ALL-UNNAMED

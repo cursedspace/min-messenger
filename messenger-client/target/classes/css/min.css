@@ -1,0 +1,70 @@
+.root {
+    -fx-base: #202020;
+    -fx-background-color: #202020;
+    -fx-text-fill: white;
+    -fx-font-family: "Segoe UI", "Inter", sans-serif;
+    -fx-font-size: 16px;
+}
+
+.neon-frame {
+    -fx-border-color: rgba(33, 212, 173, 0.8);
+    -fx-border-width: 3;
+    -fx-background-color: #202020;
+    -fx-padding: 24 20 24 20;
+}
+
+.caption {
+    -fx-text-fill: white;
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+}
+
+.field {
+    -fx-background-color: #202020;
+    -fx-text-fill: white;
+    -fx-prompt-text-fill: #a0a0a0;
+    -fx-highlight-fill: #21d4ad;
+    -fx-highlight-text-fill: #202020;
+    -fx-background-insets: 0;
+    -fx-background-radius: 0;
+    -fx-border-color: transparent transparent #666666 transparent;
+    -fx-border-width: 0 0 3 0;
+    -fx-padding: 6 2 6 2;
+}
+
+.field:focused, .field:hover {
+    -fx-background-color: #101010;
+    -fx-border-color: transparent transparent #21d4ad transparent;
+}
+
+.button-neon {
+    -fx-background-color: #21d4ad;
+    -fx-text-fill: #202020;
+    -fx-font-weight: bold;
+    -fx-font-style: italic;
+    -fx-font-size: 16px;
+    -fx-background-radius: 10;
+    -fx-cursor: hand;
+    -fx-padding: 6 16 6 16;
+}
+
+.button-neon:hover {
+    -fx-background-color: radial-gradient(center 50% 50%, radius 80%, rgba(0, 0, 0, 0.35), #21d4ad);
+}
+
+.link-neon {
+    -fx-text-fill: #21d4ad;
+    -fx-underline: true;
+    -fx-cursor: hand;
+}
+
+.hint {
+    -fx-text-fill: #bbbbbb;
+    -fx-font-size: 14px;
+}
+
+.error {
+    -fx-text-fill: #21d4ad;
+    -fx-font-size: 13px;
+    -fx-wrap-text: true;
+}

@@ -1,0 +1,4 @@
+com\example\messenger\client\RegisterController.class
+com\example\messenger\client\MessengerClientApplication.class
+module-info.class
+com\example\messenger\client\LoginController.class

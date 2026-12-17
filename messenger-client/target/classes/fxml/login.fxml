@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Hyperlink?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.example.messenger.client.LoginController"
+      styleClass="neon-frame" spacing="6" stylesheets="@../css/min.css">
+    <padding>
+        <Insets top="36" right="18" bottom="24" left="18"/>
+    </padding>
+    <Label text="Логин:" styleClass="caption"/>
+    <TextField fx:id="loginField" styleClass="field" promptText="логин"/>
+    <Label text="Пароль:" styleClass="caption">
+        <VBox.margin>
+            <Insets top="10"/>
+        </VBox.margin>
+    </Label>
+    <PasswordField fx:id="passwordField" styleClass="field" promptText="пароль"/>
+    <Label fx:id="errorLabel" styleClass="error" minHeight="36"/>
+    <javafx.scene.control.Button text="Войти" onAction="#onLogin" styleClass="button-neon" prefWidth="120"/>
+    <Label text="Ещё нет аккаунта? Тогда" styleClass="hint">
+        <VBox.margin>
+            <Insets top="12"/>
+        </VBox.margin>
+    </Label>
+    <Hyperlink text="зарегистрируйтесь" onAction="#onRegister" styleClass="link-neon"/>
+</VBox>
